@@ -20,7 +20,7 @@ PROGRAM IOarray
  
         OPEN (unit=11, FILE="input.txt", STATUS="old", ACTION="read")
         READ (UNIT=11, FMT=*) nk, dt  
-      !  READ (UNIT=11, FMT=*) sig, eps
+        READ (UNIT=11, FMT=*) sig, eps
         READ (UNIT=11, FMT=*) p
      
        ALLOCATE (mass(p,1))     

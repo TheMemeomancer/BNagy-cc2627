@@ -1,4 +1,4 @@
-MODULE LJpot
+MODULE Expansion
   IMPLICIT NONE
   USE kinds, only: wp => dp
   
