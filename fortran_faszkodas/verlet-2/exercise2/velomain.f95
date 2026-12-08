@@ -1,11 +1,13 @@
 PROGRAM IOarray
+    USE Expansion 
+    USE kinds, only: wp => dp
         IMPLICIT NONE
   !variables
         INTEGER,PARAMETER :: wp = selected_real_kind (p=13,r=300)
         !REAL (KIND=wp):: m,Fx,Fy,Fz !mass(kg) Fxyz(kg m s-2) 
         INTEGER :: k,l,j,    nk,p  !docycle(s),    # of steps,# of particles 
         REAL (KIND=wp):: dt !(time of one step(s)) 
-        REAL (KIND=wp)::sig, eps   !LJ pot parameteres
+        REAL (KIND=wp):: sig, eps   !LJ pot parameteres
         !REAL (KIND=wp):: 
 
         REAL (KIND=wp), DIMENSION (:,:), ALLOCATABLE :: mass 
@@ -14,9 +16,7 @@ PROGRAM IOarray
         REAL (KIND=wp), DIMENSION (:,:), ALLOCATABLE :: Fxyz
         REAL (KIND=wp), DIMENSION (:,:), ALLOCATABLE :: Fnext
 
-        
   !input
-
  
         OPEN (unit=11, FILE="input.txt", STATUS="old", ACTION="read")
         READ (UNIT=11, FMT=*) nk, dt  
@@ -41,7 +41,8 @@ PROGRAM IOarray
     DO k=1,nk                              
      coor(j,:) = coor(j,1:3)+(dt*velo(j,:))+((dt**2.0)*(Fxyz(j,:)/(2.0*mass(j,1))))
       
-     Fnext(j,1:3) = Fxyz(j,:)
+     !Fnext(j,1:3) = Fxyz(j,:)
+     CALL LJpot (p,sig,eps,coor,Fnext)
      velo(j,:) = velo(j,:)+((dt/2*mass(j,1))*(Fxyz(j,:)*Fnext(j,1:3)))
      
  
