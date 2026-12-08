@@ -35,7 +35,8 @@ PROGRAM IOarray
    ENDDO
 
   CLOSE(11)
-      
+     
+  
    !math  
    DO j=1,p
     DO k=1,nk                              
